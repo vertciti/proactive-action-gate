@@ -1,0 +1,8 @@
+{
+  "agent_id": "demo-agent",
+  "trigger_source": {"kind": "cron", "name": "morning-brief"},
+  "action_class": "send",
+  "summary": "Send the daily morning brief to the team channel",
+  "target": "team-channel (synthetic demo target)",
+  "payload": {"body": "Morning brief: 3 open items, 1 deadline today. (synthetic demo data)"}
+}

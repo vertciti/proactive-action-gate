@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proactive action manifest",
+  "type": "object",
+  "required": ["agent_id", "trigger_source", "action_class", "summary", "target", "payload"],
+  "properties": {
+    "agent_id": {"type": "string", "minLength": 1},
+    "trigger_source": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["cron", "event", "self_initiated"]},
+        "name": {"type": "string"},
+        "pointer": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "action_class": {
+      "enum": ["send", "submit", "transaction", "state_change", "read_only", "internal"]
+    },
+    "summary": {"type": "string", "minLength": 1},
+    "target": {"type": "string", "minLength": 1},
+    "payload": {"type": "object"},
+    "ttl_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "rule_id": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,7 @@
+== proactive-action-gate demo ==
+registered action 9b71f2561933 class=send decision=pending
+execute blocked while pending: action 9b71f2561933 not approved (decision=pending)
+approved by jiahui; executing -> receipt exec:9b71f2561933
+second action 6f80099ae957 rejected (reason required and recorded)
+rejected action cannot execute: action 6f80099ae957 not approved (decision=rejected)
+audit lines written: 5
