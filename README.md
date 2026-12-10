@@ -9,6 +9,30 @@ human approves or rejects them, unreviewed actions **expire**, and every
 step leaves an append-only audit line. Unclassified actions are gated by
 default (fail-closed).
 
+## Quickstart
+
+Requires Python 3.10 or newer. The reference implementation and the demo
+use the standard library only; pytest is the sole development dependency.
+
+```bash
+git clone https://github.com/vertciti/proactive-action-gate.git
+cd proactive-action-gate
+python3 examples/run_demo.py
+```
+
+That runs the full demo end to end — register, blocked while pending,
+approve, execute, reject — and writes its audit lines locally. To run the
+tests:
+
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 -m pytest -q
+```
+
+There is no package to install yet: this is a specification with a
+reference implementation, meant to be read, run, and adapted. Import
+`gate.proactive_gate` from a checkout, as the example below does.
+
 ## Demo (real run output)
 
 ```
