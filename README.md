@@ -35,7 +35,9 @@ python3 examples/run_demo.py
 The demo walks one action through the whole gate: a cron-triggered message
 is held pending, approved, executed with a receipt; a second action is
 rejected and then refused at execution. Five audit lines are written to
-`demo-audit.jsonl`. Tests need pytest (5 passed):
+`demo-audit.jsonl`. CI is not wired up yet — there is no workflow in
+this repository and no badge to read. The 5 tests are run locally
+(5 passed, 2026-12-11). Tests need pytest:
 
 ```bash
 python3 -m pip install -r requirements-dev.txt
