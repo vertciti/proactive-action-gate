@@ -9,6 +9,18 @@ human approves or rejects them, unreviewed actions **expire**, and every
 step leaves an append-only audit line. Unclassified actions are gated by
 default (fail-closed).
 
+## Why this exists
+
+Most agent guardrails assume a human started the conversation. Cron jobs, event triggers, and self-initiated follow-ups break that assumption: the agent wakes up on its own, and the first outward action — a message, a submission, a payment — can happen with nobody watching.
+
+This gate draws one line. Read-only work runs freely. Anything that leaves the machine or changes state waits for a human decision. Three choices in the design are deliberate, and each one is the opposite of the convenient default:
+
+- **Unclassified actions are gated, not allowed.** If the taxonomy has never seen an action class, it waits for a human. A gate that fails open on novelty is a logging library.
+- **Timeouts void the action.** An approval request nobody answered does not become a yes. Stale intent is discarded, not executed late.
+- **Rejection is final and recorded.** A rejected action cannot be executed afterwards, and every decision — approve, reject, expire — lands in an audit trail with 14 fields and a content hash, so "who approved this, and what exactly did they see?" always has an answer.
+
+This is a reference implementation, not a hosted service: a spec, a Python implementation with zero third-party dependencies in the demo path, and tests. It has no users yet. The taxonomy boundary is the part most worth arguing with — if an action class belongs on the other side of the line, open an issue and say which one.
+
 ## Quickstart
 
 Requires Python 3.10 or newer. The reference implementation and the demo
@@ -20,9 +32,10 @@ cd proactive-action-gate
 python3 examples/run_demo.py
 ```
 
-That runs the full demo end to end — register, blocked while pending,
-approve, execute, reject — and writes its audit lines locally. To run the
-tests:
+The demo walks one action through the whole gate: a cron-triggered message
+is held pending, approved, executed with a receipt; a second action is
+rejected and then refused at execution. Five audit lines are written to
+`demo-audit.jsonl`. Tests need pytest (5 passed):
 
 ```bash
 python3 -m pip install -r requirements-dev.txt
