@@ -98,3 +98,7 @@ Send-class actions approved here still pass the C-01 send gate afterwards;
 the two gates are serial, neither replaces the other (SPEC K6).
 
 MIT license.
+
+---
+
+Jiahui Miao — Participates in 3GPP working on 6G core network standards; founder of vertciti, building [N=1 personal AI infrastructure](https://vertciti.com/en/answers/n1-personal-ai/).
